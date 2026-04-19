@@ -3,3 +3,11 @@ node_modules/
 
 # Environment variables
 .env
+
+
+# Kubernetes secrets (if any)
+*.secret.yaml
+
+# Build
+dist/
+build/
