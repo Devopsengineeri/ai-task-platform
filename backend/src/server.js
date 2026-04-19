@@ -23,9 +23,17 @@ app.use(express.json());
 // Apply rate limiter to all requests
 app.use(rateLimiter);
 // CORS configuration
+const allowedOrigins = ["http://localhost:3000", "http://localhost:5173"];
+
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: function (origin, callback) {
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error("CORS not allowed"));
+      }
+    },
     credentials: true,
   }),
 );

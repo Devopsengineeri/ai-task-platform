@@ -17,6 +17,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.4",
+    "@tailwindcss/postcss": "^4.2.2",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.1",
@@ -28,7 +29,7 @@
     "init": "^0.1.2",
     "npx": "^10.2.2",
     "postcss": "^8.5.10",
-    "tailwindcss": "^3.4.1",
+    "tailwindcss": "^3.4.19",
     "vite": "^8.0.4"
   }
 }

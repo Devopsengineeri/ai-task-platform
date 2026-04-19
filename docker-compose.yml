@@ -1,7 +1,7 @@
 version: "3.9"
 
 services:
-  # ── MongoDB ──────────────────────────────────────────────
+  # --- MongoDB ---
   mongo:
     image: mongo:7
     container_name: mongo
@@ -13,7 +13,7 @@ services:
     environment:
       MONGO_INITDB_DATABASE: taskdb
 
-  # ── Backend (Node/Express) ───────────────────────────────
+  # --- Backend (Node/Express) ---
   backend:
     build:
       context: ./backend
@@ -30,7 +30,7 @@ services:
     depends_on:
       - mongo
 
-  # ── Frontend (React/Vite) ────────────────────────────────
+  # --- Frontend (React/Vite) ---
   frontend:
     build:
       context: ./frontend
@@ -44,7 +44,7 @@ services:
     depends_on:
       - backend
 
-  # ── Worker (Python) ──────────────────────────────────────
+  # --- Worker (Python) ---
   worker:
     build:
       context: ./worker

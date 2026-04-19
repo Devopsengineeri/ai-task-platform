@@ -45,6 +45,8 @@ export const registerUser = async (req, res) => {
 // public: public
 
 export const loginUser = async (req, res) => {
+  console.log(req.body, "asfdg");
+
   try {
     const { email, password } = req.body;
     if (!email || !password) {

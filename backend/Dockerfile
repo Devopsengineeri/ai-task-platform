@@ -1,21 +1,20 @@
-// write dockerfile for backend;
+# Base image
+FROM node:18-alpine
 
-FROM node:18-alpine   // “Ek chhota sa Linux system lelo jisme Node.js 18 already installed ho”
+# Set working directory
+WORKDIR /app
 
-// set working directory
-WORKDIR /app   // “Ab hum apne code ko is directory mein copy karenge aur wahan se hi commands chalenge”
+# Copy package files
+COPY package*.json ./
 
-// copy package.json and package-lock.json
-COPY package*.json ./   // “Pehle hum apne dependencies ke files ko copy karenge”
+# Install dependencies
+RUN npm install --production
 
-// install dependencies
-RUN npm install --production  // “Ab hum apne dependencies ko install karenge”
+# Copy source code
+COPY . .
 
-// copy the rest of the application code
-COPY . .   // “Ab hum apne baaki ke code ko bhi copy karenge”
+# Expose port
+EXPOSE 5000
 
-// expose the port the app runs on
-EXPOSE 5000   // “Ab hum apne application ke port ko expose karenge”
-
-// start the application
-CMD ["node", "src/server.js"]   // “Finally, hum apne application ko start karenge”
+# Start server
+CMD ["node", "src/server.js"]
